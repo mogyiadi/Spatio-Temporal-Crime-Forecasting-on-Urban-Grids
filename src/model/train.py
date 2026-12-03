@@ -10,6 +10,12 @@ import pandas as pd
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from crime_forecast.src.data.window_dataset import CrimeWindowDataModule, WindowConfig
 from crime_forecast.src.evaluation import armse
 from crime_forecast.src.model.model_variants import VariantName, build_variant_dataset, build_variant_model
@@ -17,8 +23,8 @@ from crime_forecast.src.model.model_variants import VariantName, build_variant_d
 
 @dataclass
 class TrainConfig:
-    npz_path: str = "data/processed/nyc_crime.npz"
-    meta_path: str = "data/processed/meta.json"
+    npz_path: str = "data/processed/nypd_2012_2013.npz"
+    meta_path: str = "data/processed/nypd_2012_2013_meta.json"
     output_dir: str = "runs/base"
 
     # model variant and lookback window settings
@@ -318,8 +324,8 @@ def run_training(cfg: TrainConfig) -> dict[str, float]:
 if __name__ == "__main__":
     config = TrainConfig(
         # dataset and save location
-        npz_path="data/processed/nyc_crime.npz",
-        meta_path="data/processed/meta.json",
+        npz_path="data/processed/nypd_2012_2013.npz",
+        meta_path="data/processed/nypd_2012_2013_meta.json",
         output_dir="runs/base",
 
         # model variant ("base", "calendar", "week_lag", or "two_branch") and window setup
