@@ -49,7 +49,7 @@ def test_year_data_matches_loader(tmp_path, monkeypatch):
     )
     split = module.get_split("test")
     x, y = split[0]
-    assert x.shape == (14, 2, 1)
+    assert x.shape == (cfg.history_len, 2, 1)
     assert y.shape == (2,)
     assert split.target_dates[0] > split.origin_dates[0]
 

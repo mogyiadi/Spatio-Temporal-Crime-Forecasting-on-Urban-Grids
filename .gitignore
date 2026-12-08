@@ -5,8 +5,11 @@ data/processed/*
 !data/processed/.gitkeep
 !data/processed/nypd_2012_2013.npz
 !data/processed/nypd_2012_2013_meta.json
+!data/processed/nypd_weather_2012_2013.npz
+!data/processed/nypd_weather_2012_2013_meta.json
 checkpoints/
 wandb/
+runs/
 
 # python and notebooks
 __pycache__/

@@ -12,13 +12,13 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 import sys
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from crime_forecast.src.data.window_dataset import CrimeWindowDataModule, WindowConfig
-from crime_forecast.src.evaluation import armse
-from crime_forecast.src.model.model_variants import VariantName, build_variant_dataset, build_variant_model
+from src.data.window_dataset import CrimeWindowDataModule, WindowConfig
+from src.evaluation import armse
+from src.model.model_variants import VariantName, build_variant_dataset, build_variant_model
 
 
 @dataclass
