@@ -1,5 +1,3 @@
-# prototype; the full 311 download has not been verified
-
 import json
 import os
 import time
